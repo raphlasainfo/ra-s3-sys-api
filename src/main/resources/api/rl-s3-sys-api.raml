@@ -1,0 +1,31 @@
+#%RAML 1.0
+title: rl-s3-sys-api
+description: this API connects to S3 to Store and retrive worker data
+baseUri: https://localhost:8081
+protocols:
+  - HTTP
+  - HTTPS
+
+uses:
+  workerLibrary:  workerLib/workerlibrary.raml
+
+/workers:
+  /{workerId}:
+    get:
+      description: to retrive worker info from S3
+      responses:
+        200:
+          body:
+            application/json:
+              type: workerLibrary.workerGetResponse
+  post:
+    description: to store worker info in S3
+    body:
+      application/json:
+        type: workerLibrary.workerRequest
+    responses:
+      201:
+        body:
+          application/json:
+            type: workerLibrary.wrokerResponse
+  

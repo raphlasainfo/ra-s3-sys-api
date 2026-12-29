@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:s3="http://www.mulesoft.org/schema/mule/s3" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/s3 http://www.mulesoft.org/schema/mule/s3/current/mule-s3.xsd">
+	<flow name="post-workers-flow" doc:id="86d65e32-df99-443d-9887-ea63e4bebb86" >
+		<logger level="INFO" doc:name="log incoming payload" doc:id="0e5c73cb-15be-4472-85e4-7f43a69acbcc" message="log incoming payload--------------#[payload]"/>
+		<set-payload value="#[%dw 2.0&#10;output application/csv header = true, quoteValues=true&#10;---&#10;payload]" doc:name="converting into csv" doc:id="39656b62-0525-4ba3-a01e-f1dee9f82972" />
+		<s3:put-object doc:name="Put Object" doc:id="088ccfef-920a-4ed9-86ce-b1a606ea6e29"
+    config-ref="Amazon_S3_Configuration"
+    bucketName="${s3.bucketName}"
+    key="#[vars.fileName]" />
+
+	</flow>
+</mule>

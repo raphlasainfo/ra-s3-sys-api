@@ -1,0 +1,52 @@
+#%RAML 1.0 Library
+types:
+  workerRequest:
+    type: array
+    items:
+      type: object
+      properties:
+        workerFirstName:
+          type: string
+        workerLastName:
+          type: string | nil
+          required: false
+        workerId:
+          type: 
+        workerage:
+          type: number
+        workerSalary:
+          type: number
+        workerStatus:
+          type: string
+          enum:
+            - Active
+            - Terminate
+
+  wrokerResponse:
+    type: object
+    properties:
+      message:
+        type: string
+        example: "125462  record updated Succes fully"
+
+
+  workerGetResponse:
+    type: object
+    properties:
+      workerFirstName:
+        type: string
+      workerLastName:
+        type: string | nil
+        required: false
+      workerId:
+        type: 
+      workerage:
+        type: number
+      workerSalary:
+        type: number
+      workerStatus:
+        type: string
+        enum:
+          - Active
+          - Terminate
+        

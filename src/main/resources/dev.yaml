@@ -1,0 +1,2 @@
+s3:
+ bucketName: "worker-dev-bucket"

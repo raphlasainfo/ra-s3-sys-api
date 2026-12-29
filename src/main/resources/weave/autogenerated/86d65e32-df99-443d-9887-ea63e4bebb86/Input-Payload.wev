@@ -1,0 +1,8 @@
+%dw 2.0
+
+type auto_86d65e32_df99_443d_9887_ea63e4bebb86_Input_Payload = {
+  filename: String, 
+  status: String, 
+  _?: Any
+}
+
