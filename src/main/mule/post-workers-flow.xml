@@ -8,10 +8,12 @@ http://www.mulesoft.org/schema/mule/s3 http://www.mulesoft.org/schema/mule/s3/cu
 	<flow name="post-workers-flow" doc:id="86d65e32-df99-443d-9887-ea63e4bebb86" >
 		<logger level="INFO" doc:name="log incoming payload" doc:id="0e5c73cb-15be-4472-85e4-7f43a69acbcc" message="log incoming payload--------------#[payload]"/>
 		<set-payload value="#[%dw 2.0&#10;output application/csv header = true, quoteValues=true&#10;---&#10;payload]" doc:name="converting into csv" doc:id="39656b62-0525-4ba3-a01e-f1dee9f82972" />
+		<set-variable value='#[%dw 2.0&#10;output application/json&#10;---&#10;payload.workerId[0] ++  ".csv"]' doc:name="Set Variable" doc:id="9ce62b1d-05e6-454a-991e-72578b853acc" variableName="fileName"/>
 		<s3:put-object doc:name="Put Object" doc:id="088ccfef-920a-4ed9-86ce-b1a606ea6e29"
     config-ref="Amazon_S3_Configuration"
     bucketName="${s3.bucketName}"
     key="#[vars.fileName]" />
+		<set-payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;    filename: vars.fileName,&#10;    status: "successfully uploaded to s3"&#10;}]' doc:name="Set Payload" doc:id="274764c4-0bdb-4b79-b4d3-92d028e350eb" />
 
 	</flow>
 </mule>

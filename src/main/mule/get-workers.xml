@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:s3="http://www.mulesoft.org/schema/mule/s3" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/s3 http://www.mulesoft.org/schema/mule/s3/current/mule-s3.xsd">
+	<flow name="get-workers-flow" doc:id="b9dbbc8c-9c77-4eba-8e3d-a4ee16eb9a5d" >
+		<set-payload value="#[attributes.uriParams.'workerId' ++ &quot;.csv&quot;]" doc:name="Set Payload" doc:id="515b3e6d-d4b7-4cf5-b9ec-59645a8ad954" />
+		<s3:get-object doc:name="Get Object" doc:id="da8025c3-930c-4e07-827c-0890fd8798f6" config-ref="Amazon_S3_Configuration" bucketName="#[p('s3.bucketName')]" key="#[payload]"/>
+		<set-payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;read(payload, "application/csv")]' doc:name="Set Payload" doc:id="f0aa51f8-a301-49e9-8106-72f176dca0ae" />
+	</flow>
+</mule>
